@@ -1,0 +1,94 @@
+# Fitness Class Booking API Documentation
+
+This document provides in-depth technical documentation for the django rest framework
+based Fitness Class Booking API.
+
+# Overview
+
+This API allows users to:
+- View available fitness classes
+- Book a class
+- View bookings filtered bu email
+
+# Models
+
+Fitness Class
+- name: class name
+- datetime: class date & time
+- instructor: instructor name
+- available slots: how many people can book
+
+Booking
+- fitness_class: ForeignKey to FitnessClass
+- client_name: client's name (validated)
+- client_email: client's email (validated)
+- booked_at: auto timestamp
+
+# API Endpoints
+
+GET /classes/
+
+Description: Fetches all fitness classes
+Returns: List of FitnessClass objects
+Logging: Logs class fetch request
+
+POST /book/
+
+Description: Books a client into a class
+Body:
+{
+"fitness_class": 1,
+"client_name": "john",
+"client_email": "john@example.com"
+}
+validation:
+- client_name: must be a string with letters only and more than 3 characters
+- client_email: must be a valid email format
+- cannot overbook a class
+Responses:
+- 201 created: Booking success
+- 400 Bad Request: Validation or overbooking error
+- 404 Not Found: class doesn't exist
+Logging:
+- Logs every booking attempt, success, failure or overbooking
+
+GET /bookings/?email=client@example.com
+
+- Description: Fetches all bookings made by a specific email
+- Query Param: email (required)
+- Response: List of bookings
+- Logging: logs lookup and number of bookings returned
+
+# Testing
+
+Use Django's built-in test framework
+
+bash
+python manage.py test booking
+
+covers:
+- Listing classes
+- Booking success and overbooking
+- Invalid inputs
+- Booking by email
+
+# Logging
+
+Logs are stored in 'booking.log' file
+
+- API request info
+- warnings for bad/missing imput
+- Booking success/failure details
+- Overbooking attempts
+
+# Validation Details
+
+Implemented in validators.py file
+
+- client_name:
+    - Must be a string
+    - Alphabetic only (space allowed)
+    - At least 3 characters
+- client_email:
+    - Must be valid email format
+    - Custom logic ensures '.com' and '@' are included
