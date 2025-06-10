@@ -1,0 +1,25 @@
+[2025-06-10 13:41:21,329] INFO booking: GET /classes - Fetching all fitness classes
+[2025-06-10 13:53:22,236] INFO booking: GET /classes - Fetching all fitness classes
+[2025-06-10 13:53:59,382] INFO booking: POST /book - Attempted booking: {'fitness_class': 6, 'client_name': 'pavit', 'client_email': 'pavi@gmail.com'}
+[2025-06-10 13:53:59,444] INFO booking: Booking successful for pavi@gmail.com
+[2025-06-10 13:54:54,049] INFO booking: GET /classes - Fetching all fitness classes
+[2025-06-10 13:54:54,086] INFO booking: POST /book - Attempted booking: {'fitness_class': 1, 'client_name': 'mahesh', 'client_email': 'mahesh@example.com'}
+[2025-06-10 13:54:54,129] INFO booking: Booking successful for mahesh@example.com
+[2025-06-10 13:54:54,149] INFO booking: POST /book - Attempted booking: {'fitness_class': 1, 'client_name': 'mahesh', 'client_email': 'invalid-email'}
+[2025-06-10 13:54:54,160] INFO booking: Booking failed: {'client_email': [ErrorDetail(string='Enter a valid email address.', code='invalid')]}
+[2025-06-10 13:54:54,162] INFO booking: POST /book - Attempted booking: {'fitness_class': 1, 'client_name': '1234', 'client_email': 'mahesh@example.com'}
+[2025-06-10 13:54:54,163] INFO booking: Booking failed: {'client_name': [ErrorDetail(string='Client name should contain only letters', code='invalid')]}
+[2025-06-10 13:54:54,165] INFO booking: POST /book - Attempted booking: {'fitness_class': 1, 'client_name': 'mahesh', 'client_email': 'mahesh@example.com'}
+[2025-06-10 13:54:54,167] INFO booking: Booking successful for mahesh@example.com
+[2025-06-10 13:54:54,168] INFO booking: POST /book - Attempted booking: {'fitness_class': 1, 'client_name': 'Users', 'client_email': 'user2@example.com'}
+[2025-06-10 13:54:54,169] INFO booking: Booking successful for user2@example.com
+[2025-06-10 13:54:54,170] INFO booking: POST /book - Attempted booking: {'fitness_class': 1, 'client_name': 'User', 'client_email': 'user3@example.com'}
+[2025-06-10 13:54:54,170] WARNING booking: Overbooking attempted booking for class ID
+[2025-06-10 13:54:54,173] INFO booking: POST /book - Attempted booking: {'fitness_class': 1, 'client_name': 'mahesh', 'client_email': 'mahesh@example.com'}
+[2025-06-10 13:54:54,175] INFO booking: Booking successful for mahesh@example.com
+[2025-06-10 13:55:23,322] INFO booking: GET /classes - Fetching all fitness classes
+[2025-06-10 13:55:26,032] INFO booking: POST /book - Attempted booking: {'fitness_class': 6, 'client_name': '999', 'client_email': 'pavi@gmail.com'}
+[2025-06-10 13:55:26,077] INFO booking: Booking failed: {'client_name': [ErrorDetail(string='Client name should contain only letters', code='invalid')]}
+[2025-06-10 13:55:32,463] INFO booking: POST /book - Attempted booking: {'fitness_class': 6, 'client_name': '999', 'client_email': 'pavigmail.com'}
+[2025-06-10 13:55:32,468] INFO booking: Booking failed: {'client_name': [ErrorDetail(string='Client name should contain only letters', code='invalid')], 'client_email': [ErrorDetail(string='Enter a valid email address.', code='invalid')]}
+[2025-06-10 14:12:31,812] INFO booking: GET /classes - Fetching all fitness classes
