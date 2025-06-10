@@ -34,8 +34,8 @@ It allows clients to:
 
 1. **Clone the repo**  
 ```bash
-git clone https://github.com/yourname/fitness-booking-api.git
-cd fitness-booking-api
+git clone https://github.com/yourname/fitness_booking.git
+cd fitness_booking
 ```
 
 2. **Create a virtual environment**  
@@ -127,8 +127,3 @@ fitness_booking/
 ├── booking.log
 ```
 
----
-
-## 📜 License
-
-MIT License (Optional – add only if needed for submission)
